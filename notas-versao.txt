@@ -1,1 +1,1 @@
-Tablets e boxes Android antigos: quando o descodificador de vídeo recusa um canal com DRM (erro DECODER_INIT_FAILED, visto na RTP e SIC), o Sintonia tenta agora outro descodificador do aparelho. Se mesmo assim falhar, a mensagem indica qual o descodificador e o motivo.
+Tablets antigos com chip MediaTek (ex.: Teclast com Android 6): RTP 1, RTP 2, SIC e os outros canais ClearKey voltam a abrir. O aparelho pedia um descodificador "seguro" que não arranca; o ClearKey não precisa dele, por isso o Sintonia usa agora o descodificador normal.

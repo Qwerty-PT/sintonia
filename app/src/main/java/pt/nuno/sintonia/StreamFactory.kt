@@ -74,7 +74,7 @@ object StreamFactory {
             else -> LocalMediaDrmCallback(clearKeyJson(key).toByteArray())
         }
         return DefaultDrmSessionManager.Builder()
-            .setUuidAndExoMediaDrmProvider(uuid, FrameworkMediaDrm.DEFAULT_PROVIDER)
+            .setUuidAndExoMediaDrmProvider(uuid, if (uuid == C.CLEARKEY_UUID) ClearKeyMediaDrm.PROVIDER else FrameworkMediaDrm.DEFAULT_PROVIDER)
             .build(callback)
     }
 
