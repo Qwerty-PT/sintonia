@@ -31,6 +31,22 @@ data class Channel(
 object M3uParser {
 
     private val attrRegex = Regex("""([A-Za-z0-9_-]+)="([^"]*)"""")
+    /** `inputstream.adaptive.drm` (JSON) → (tipo, "kid:key,…" ou URL de licenças); null se não se perceber. */
+    internal fun drmFromJson(json: String): Pair<String, String>? = try {
+        val root = org.json.JSONObject(json)
+        root.keys().asSequence().firstNotNullOfOrNull { system ->
+            val lic = root.optJSONObject(system)?.optJSONObject("license") ?: return@firstNotNullOfOrNull null
+            val ids = lic.optJSONObject("keyids")
+            val key = when {
+                ids != null && ids.length() > 0 ->
+                    ids.keys().asSequence().joinToString(",") { kid -> "$kid:${ids.getString(kid)}" }
+                lic.optString("server_url").isNotBlank() -> lic.getString("server_url").trim()
+                else -> null
+            }
+            key?.let { system to it }
+        }
+    } catch (_: org.json.JSONException) { null }
+
     private val jsonPairRegex = Regex(""""([^"]+)"\s*:\s*"([^"]*)"""")
 
     /** Endereços do guia no cabeçalho: #EXTM3U url-tvg="a,b" (ou x-tvg-url). */
@@ -82,6 +98,14 @@ object M3uParser {
                     when (k) {
                         "inputstream.adaptive.license_type" -> drmType = v
                         "inputstream.adaptive.license_key" -> drmKey = v
+                        // Kodi 21+: "sistema|licença[|cabeçalhos]" (licença = kid:key[,kid:key] ou URL)
+                        "inputstream.adaptive.drm_legacy" -> {
+                            val parts = v.split('|')
+                            drmType = parts[0].trim().takeIf { it.isNotEmpty() }
+                            drmKey = parts.getOrNull(1)?.trim()
+                        }
+                        // Kodi 21+: {"sistema":{"license":{"keyids":{kid:key}} ou {"server_url":"…"}}}
+                        "inputstream.adaptive.drm" -> drmFromJson(v)?.let { (t, key) -> drmType = t; drmKey = key }
                         "inputstream.adaptive.stream_headers",
                         "inputstream.adaptive.manifest_headers" ->
                             parseHeaderString(v).forEach { (a, b) ->

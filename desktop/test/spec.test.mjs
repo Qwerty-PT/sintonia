@@ -12,9 +12,9 @@ const spec = join(dirname(fileURLToPath(import.meta.url)), "../../spec/fixtures"
 const read = (p) => readFileSync(join(spec, p), "utf8");
 const json = (p) => JSON.parse(read(p));
 
-test("m3u/basico", () => {
-  const text = read("m3u/basico.m3u");
-  const exp = json("m3u/basico.expected.json");
+for (const name of ["basico", "drm-novo"]) test(`m3u/${name}`, () => {
+  const text = read(`m3u/${name}.m3u`);
+  const exp = json(`m3u/${name}.expected.json`);
   assert.deepEqual(epgUrls(text), exp.epgUrls);
   const got = parse(text).map((c) => ({
     name: c.name, group: c.group, url: c.url, tvgId: c.tvgId, logo: c.logo, isRadio: c.isRadio,

@@ -1,0 +1,42 @@
+{
+  "epgUrls": [],
+  "channels": [
+    {
+      "name": "Legado ClearKey", "group": "TV", "url": "https://exemplo/rtp1/manifest.mpd",
+      "tvgId": "RTP1.pt", "logo": null, "isRadio": false,
+      "userAgent": null, "headers": { "Origin": "https://www.rtp.pt" },
+      "drmType": "org.w3.clearkey",
+      "drmKey": "00112233445566778899aabbccddeeff:ffeeddccbbaa99887766554433221100",
+      "key": "TV|Legado ClearKey"
+    },
+    {
+      "name": "Legado com cabeçalhos da licença", "group": "TV", "url": "https://exemplo/wv/manifest.mpd",
+      "tvgId": null, "logo": null, "isRadio": false,
+      "userAgent": null, "headers": {},
+      "drmType": "com.widevine.alpha", "drmKey": "https://licencas.exemplo/wv",
+      "key": "TV|Legado com cabeçalhos da licença"
+    },
+    {
+      "name": "JSON ClearKey com duas chaves", "group": "TV", "url": "https://exemplo/json/index.mpd",
+      "tvgId": null, "logo": null, "isRadio": false,
+      "userAgent": null, "headers": {},
+      "drmType": "org.w3.clearkey",
+      "drmKey": "0123456789abcdef0123456789abcdef:abcdefabcdefabcdefabcdefabcdefab,11111111111111111111111111111111:22222222222222222222222222222222",
+      "key": "TV|JSON ClearKey com duas chaves"
+    },
+    {
+      "name": "JSON com servidor de licenças", "group": "TV", "url": "https://exemplo/json2/index.mpd",
+      "tvgId": null, "logo": null, "isRadio": false,
+      "userAgent": null, "headers": {},
+      "drmType": "com.widevine.alpha", "drmKey": "https://licencas.exemplo/wv2",
+      "key": "TV|JSON com servidor de licenças"
+    },
+    {
+      "name": "JSON inválido é ignorado", "group": "TV", "url": "https://exemplo/mau/index.mpd",
+      "tvgId": null, "logo": null, "isRadio": false,
+      "userAgent": null, "headers": {},
+      "drmType": null, "drmKey": null,
+      "key": "TV|JSON inválido é ignorado"
+    }
+  ]
+}

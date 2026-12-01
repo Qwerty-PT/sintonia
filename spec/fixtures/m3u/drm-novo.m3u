@@ -1,0 +1,24 @@
+#EXTM3U
+
+# Formatos novos do inputstream.adaptive (Kodi 21+), como a lista M3UPT usa desde nov. 2026
+
+#EXTINF:-1 group-title="TV" tvg-id="RTP1.pt",Legado ClearKey
+#EXTVLCOPT:http-origin=https://www.rtp.pt
+#KODIPROP:inputstream.adaptive.drm_legacy=org.w3.clearkey|00112233445566778899aabbccddeeff:ffeeddccbbaa99887766554433221100
+https://exemplo/rtp1/manifest.mpd
+
+#EXTINF:-1 group-title="TV",Legado com cabeçalhos da licença
+#KODIPROP:inputstream.adaptive.drm_legacy=com.widevine.alpha|https://licencas.exemplo/wv|Authorization=x
+https://exemplo/wv/manifest.mpd
+
+#EXTINF:-1 group-title="TV",JSON ClearKey com duas chaves
+#KODIPROP:inputstream.adaptive.drm={"org.w3.clearkey":{"license":{"keyids":{"0123456789abcdef0123456789abcdef":"abcdefabcdefabcdefabcdefabcdefab","11111111111111111111111111111111":"22222222222222222222222222222222"}}}}
+https://exemplo/json/index.mpd
+
+#EXTINF:-1 group-title="TV",JSON com servidor de licenças
+#KODIPROP:inputstream.adaptive.drm={"com.widevine.alpha":{"license":{"server_url":"https://licencas.exemplo/wv2"}}}
+https://exemplo/json2/index.mpd
+
+#EXTINF:-1 group-title="TV",JSON inválido é ignorado
+#KODIPROP:inputstream.adaptive.drm={isto não é json
+https://exemplo/mau/index.mpd

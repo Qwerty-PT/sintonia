@@ -32,6 +32,8 @@ só endereços `http(s)`.
 | `#EXTVLCOPT:http-origin=` | cabeçalho `Origin` |
 | `#KODIPROP:inputstream.adaptive.license_type=` | tipo de DRM (ex.: `org.w3.clearkey`) |
 | `#KODIPROP:inputstream.adaptive.license_key=` | `kid:key[,kid:key]` em hex, JSON, ou URL de licenças |
+| `#KODIPROP:inputstream.adaptive.drm_legacy=` | Kodi 21+: `sistema\|licença[\|cabeçalhos]` → tipo = sistema, chave = licença (`kid:key[,…]` ou URL); cabeçalhos ignorados |
+| `#KODIPROP:inputstream.adaptive.drm=` | Kodi 21+, JSON: `{"sistema":{"license":{"keyids":{kid:key,…}}}}` → `kid:key,…`; ou `"server_url"` → URL. JSON inválido é ignorado |
 | `#KODIPROP:inputstream.adaptive.stream_headers=` / `manifest_headers=` | `K=V&K=V` (URL-encoded) |
 | `#EXTHTTP:{"K":"V",…}` | cabeçalhos; `User-Agent` vai para o UA |
 
@@ -39,6 +41,8 @@ só endereços `http(s)`.
 Só `http://` e `https://` entram; o resto (ex.: `plugin://`) é ignorado. Linhas `#…` que não são
 diretivas (incluindo URLs comentados) são ignoradas — um `#EXTINF` sem endereço válido não gera canal.
 
+**DRM**: ClearKey com chaves na lista, ou qualquer sistema com URL de servidor de licenças. Widevine/PlayReady
+só com servidor de licenças (chaves `kid:key` com esses sistemas não são usadas).
 **DRM ClearKey**: `kid:key` em hex → JSON Web Key (`kty: oct`, `kid`/`k` em base64url sem `=`).
 
 ## 2. Guia (XMLTV)

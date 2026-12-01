@@ -44,6 +44,17 @@ export function parse(text) {
       const v = after(opt, "=").trim();
       if (k === "inputstream.adaptive.license_type") drmType = v;
       else if (k === "inputstream.adaptive.license_key") drmKey = v;
+      // Kodi 21+: "sistema|licença[|cabeçalhos]" (licença = kid:key[,kid:key] ou URL)
+      else if (k === "inputstream.adaptive.drm_legacy") {
+        const parts = v.split("|");
+        drmType = parts[0].trim() || null;
+        drmKey = parts[1] !== undefined ? parts[1].trim() : null;
+      }
+      // Kodi 21+: {"sistema":{"license":{"keyids":{kid:key}} ou {"server_url":"…"}}}
+      else if (k === "inputstream.adaptive.drm") {
+        const d = drmFromJson(v);
+        if (d) [drmType, drmKey] = d;
+      }
       else if (k === "inputstream.adaptive.stream_headers" || k === "inputstream.adaptive.manifest_headers") {
         for (const [a, b] of headerPairs(v)) { if (a.toLowerCase() === "user-agent") ua = b; else headers[a] = b; }
       }
@@ -74,6 +85,21 @@ export function parse(text) {
     reset();
   }
   return out;
+}
+
+/** `inputstream.adaptive.drm` (JSON) → [tipo, "kid:key,…" ou URL de licenças]; null se não se perceber. */
+export function drmFromJson(json) {
+  let root;
+  try { root = JSON.parse(json); } catch { return null; }
+  if (!root || typeof root !== "object") return null;
+  for (const [system, cfg] of Object.entries(root)) {
+    const lic = cfg && cfg.license;
+    if (!lic) continue;
+    const ids = lic.keyids && typeof lic.keyids === "object" ? Object.entries(lic.keyids) : [];
+    if (ids.length) return [system, ids.map(([kid, key]) => `${kid}:${key}`).join(",")];
+    if (typeof lic.server_url === "string" && lic.server_url.trim()) return [system, lic.server_url.trim()];
+  }
+  return null;
 }
 
 function build(inf, url, ua, headers, drmType, drmKey) {

@@ -19,9 +19,14 @@ class SpecFixturesTest {
     private fun JSONObject.str(k: String): String? = if (isNull(k)) null else getString(k)
 
     @Test
-    fun m3uBasico() {
-        val text = File(spec, "m3u/basico.m3u").readText()
-        val exp = json("m3u/basico.expected.json")
+    fun m3uBasico() = checkM3u("basico")
+
+    @Test
+    fun m3uDrmNovo() = checkM3u("drm-novo")
+
+    private fun checkM3u(name: String) {
+        val text = File(spec, "m3u/$name.m3u").readText()
+        val exp = json("m3u/$name.expected.json")
 
         val urls = exp.getJSONArray("epgUrls")
         assertEquals((0 until urls.length()).map { urls.getString(it) }, M3uParser.epgUrls(text))
