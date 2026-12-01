@@ -44,6 +44,7 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.DefaultLoadControl
+import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -218,7 +219,9 @@ class PlayerActivity : AppCompatActivity() {
             .setPrioritizeTimeOverSizeThresholds(true)
             .build()
         ChannelCheck.stop() // a verificação de canais não compete com o vídeo pela rede
-        player = ExoPlayer.Builder(this).setLoadControl(loadControl).build().also {
+        // Se o primeiro descodificador falhar (acontece com DRM em tablets antigos), tenta o seguinte
+        val renderers = DefaultRenderersFactory(this).setEnableDecoderFallback(true)
+        player = ExoPlayer.Builder(this, renderers).setLoadControl(loadControl).build().also {
             it.setAudioAttributes(
                 AudioAttributes.Builder()
                     .setUsage(C.USAGE_MEDIA)
@@ -372,10 +375,21 @@ class PlayerActivity : AppCompatActivity() {
                 retry = r
                 handler.postDelayed(r, 2000L * retries)
             } else {
-                showMessage(getString(R.string.cannot_open, error.errorCodeName))
+                android.util.Log.w("Sintonia", "falha em ${ch.name}", error)
+                val why = error.errorCodeName + decoderDetail(error)
+                showMessage(getString(R.string.cannot_open, why))
                 ChannelCheck.markFailed(this@PlayerActivity, ch, error.errorCodeName)
             }
         }
+    }
+
+    /** Para erros de descodificador: qual falhou e porquê (ajuda a diagnosticar aparelhos antigos). */
+    private fun decoderDetail(error: PlaybackException): String {
+        val e = generateSequence(error.cause) { it.cause }
+            .filterIsInstance<androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.DecoderInitializationException>()
+            .firstOrNull() ?: return ""
+        val parts = listOfNotNull(e.mimeType, e.codecInfo?.name, "seguro".takeIf { e.secureDecoderRequired }, e.diagnosticInfo ?: e.cause?.message)
+        return if (parts.isEmpty()) "" else "\n" + parts.joinToString(" · ").take(160)
     }
 
     private fun cancelRetry() {
