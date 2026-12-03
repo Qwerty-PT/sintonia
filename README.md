@@ -12,7 +12,7 @@ Leitor de listas M3U (TV e rádio) simples, para **Google TV / Android TV, Fire 
 | Linux (Ubuntu, Debian, Mint) | `.deb` em [Sintonia desktop](https://github.com/Qwerty-PT/sintonia/releases?q=desktop) |
 | Linux (outras) | `.AppImage` (x64 e arm64), na mesma página |
 | Windows | `.exe`, na mesma página |
-| Mac | `.dmg` (Apple Silicon e Intel), na mesma página — [ver instruções](#mac-o-sintonia-está-danificado-e-não-pode-ser-aberto) |
+| Mac | `.dmg`: `mac-arm64` (chip Apple M1/M2/M3/M4) ou `mac-x64` (Intel), na mesma página — [ver instruções](#mac-o-sintonia-está-danificado-e-não-pode-ser-aberto) |
 
 - **Fire TV:** na app *Downloader*, abrir
   `https://github.com/Qwerty-PT/sintonia/releases/latest` e escolher o `.apk`.
@@ -25,6 +25,8 @@ Leitor de listas M3U (TV e rádio) simples, para **Google TV / Android TV, Fire 
 A app não está estragada. O macOS mostra esta mensagem para apps sem assinatura da Apple descarregadas
 da Internet. **Não a ponha no lixo.** Faça assim, uma vez:
 
+0. Escolha o `.dmg` certo: **`mac-arm64`** para Macs com chip Apple (M1, M2, M3, M4…), **`mac-x64`** só para Macs Intel.
+   (Se o Mac pedir para instalar o *Rosetta*, descarregou a versão Intel num Mac com chip Apple.)
 1. Abra o `.dmg` e arraste o **Sintonia** para **Aplicações**.
 2. Abra o **Terminal** (Aplicações → Utilitários → Terminal), cole esta linha e carregue em Enter:
    ```
