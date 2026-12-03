@@ -92,7 +92,7 @@ jobs:
           **Linux:** \`.deb\` (Ubuntu/Debian/Mint: \`sudo apt install ./Sintonia-$V-linux-amd64.deb\`) ou \`.AppImage\`
           (\`chmod +x\` e abrir; em Ubuntu 22.04+ pode precisar de \`sudo apt install libfuse2\`). x64 e arm64.
           **Windows:** \`.exe\` (sem assinatura: "Mais informações → Executar mesmo assim").
-          **Mac:** \`.dmg\` (sem assinatura Apple: botão direito → Abrir na 1.ª vez).
+          **Mac:** \`.dmg\` (sem assinatura Apple). Se o Mac disser que a app "está danificada": arraste-a para Aplicações e no Terminal corra \`xattr -cr /Applications/Sintonia.app\`.
           NOTAS
           gh release create "desktop-v$V" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "Sintonia desktop $V" --notes-file notas.md --latest=false

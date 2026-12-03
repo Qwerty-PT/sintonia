@@ -18,7 +18,7 @@ Leitor de listas M3U (TV e rádio) simples, para **Google TV / Android TV, Fire 
   `https://github.com/Qwerty-PT/sintonia/releases/latest` e escolher o `.apk`.
 - **Linux .deb:** `sudo apt install ./Sintonia-<versão>-linux-amd64.deb`
 - **AppImage:** `chmod +x Sintonia-*.AppImage` e abrir (Ubuntu 22.04+: pode precisar de `sudo apt install libfuse2`).
-- **Windows / Mac:** não são assinados — Windows: "Mais informações → Executar mesmo assim"; Mac: botão direito → Abrir.
+- **Windows / Mac:** não são assinados — Windows: "Mais informações → Executar mesmo assim"; Mac: se disser que a app "está danificada", arrastar para Aplicações e correr no Terminal `xattr -cr /Applications/Sintonia.app` (o macOS bloqueia apps sem assinatura Apple descarregadas da Internet).
 
 O APK atualiza-se sozinho (propõe a versão nova ao abrir). A versão de computador avisa quando há uma nova.
 
